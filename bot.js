@@ -299,29 +299,7 @@ bot.on('message', async (msg) => {
             bot.sendMessage(chatId, 'ℹ️ Send a photo with a caption to publish, use `/list`, `/delete`, `/stats`, or *reply* to a client message.', { parse_mode: 'Markdown' });
         }
     } 
-    // When a CLIENT sends a message
-    else {
-        bot.sendMessage(chatId, '✅ Your message has been sent to Besufikad! He will reply to you shortly.');
-
-        const clientName = msg.from.first_name || 'Unknown';
-        const clientUsername = msg.from.username ? `@${msg.from.username}` : 'No Username';
         
-        bot.sendMessage(
-            ADMIN_ID,
-            `📩 *New Client Message!*\n\n👤 Name: ${clientName}
-            \n🔗 Account: ${clientUsername}
-            \n🆔 ClientID: ${chatId}
-            \n💬 Message:\n${msg.text || '[Sent a photo/file]'}
-            \n\n↩️ _Reply to this message to answer directly._`,
-            { parse_mode: 'Markdown' }
-        );
-        
-        if (!msg.text) {
-            bot.forwardMessage(ADMIN_ID, chatId, msg.message_id);
-        }
-    }
-});
-
 // In-memory order tracker (easy starter setup)
 const orders = {
   "BESE-101": {
@@ -391,5 +369,28 @@ bot.onText(/\/setstatus\s+(\S+)\s+([^|]+)(?:\|\s*(.+))?/i, (msg, match) => {
     `✅ *${code}* updated to *${status}*.\nNote: ${note}`,
     { parse_mode: "Markdown" }
   );
+});
+
+    // When a CLIENT sends a message
+    else {
+        bot.sendMessage(chatId, '✅ Your message has been sent to Besufikad! He will reply to you shortly.');
+
+        const clientName = msg.from.first_name || 'Unknown';
+        const clientUsername = msg.from.username ? `@${msg.from.username}` : 'No Username';
+        
+        bot.sendMessage(
+            ADMIN_ID,
+            `📩 *New Client Message!*\n\n👤 Name: ${clientName}
+            \n🔗 Account: ${clientUsername}
+            \n🆔 ClientID: ${chatId}
+            \n💬 Message:\n${msg.text || '[Sent a photo/file]'}
+            \n\n↩️ _Reply to this message to answer directly._`,
+            { parse_mode: 'Markdown' }
+        );
+        
+        if (!msg.text) {
+            bot.forwardMessage(ADMIN_ID, chatId, msg.message_id);
+        }
+    }
 });
 
