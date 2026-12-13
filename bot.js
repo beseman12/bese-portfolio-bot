@@ -148,6 +148,31 @@ bot.on('callback_query', (query) => {
     }
 });
 
+bot.on('message', (msg) => {
+  const chatId = msg.chat.id;
+
+  if (msg.web_app_data && msg.web_app_data.data) {
+    try {
+      const data = JSON.parse(msg.web_app_data.data);
+      const adminText =
+        `🛒 *New Mini App Order*\n` +
+        `👤 *Client:* ${data.name || 'N/A'}\n` +
+        `🛠 *Service:* ${data.service || 'N/A'}\n` +
+        `💰 *Quote:* ${data.quote || 'N/A'}\n` +
+        `📝 *Notes:* ${data.notes || '-'}`;
+
+      if (ADMIN_ID) {
+        bot.sendMessage(ADMIN_ID, adminText, { parse_mode: 'Markdown' });
+      }
+      bot.sendMessage(chatId, '✅ Your order has been sent! We will contact you shortly.');
+    } catch (err) {
+      console.error('Mini App data parse error:', err);
+      bot.sendMessage(chatId, '⚠️ Could not read the data. Please try again.');
+    }
+  }
+});
+
+
 // Admin Command: /list all uploaded projects
 bot.onText(/\/list/, (msg) => {
     const chatId = msg.chat.id;
