@@ -300,6 +300,30 @@ bot.on('message', async (msg) => {
         }
     } 
         
+
+    // When a CLIENT sends a message
+    else {
+        bot.sendMessage(chatId, '✅ Your message has been sent to Besufikad! He will reply to you shortly.');
+
+        const clientName = msg.from.first_name || 'Unknown';
+        const clientUsername = msg.from.username ? `@${msg.from.username}` : 'No Username';
+        
+        bot.sendMessage(
+            ADMIN_ID,
+            `📩 *New Client Message!*\n\n👤 Name: ${clientName}
+            \n🔗 Account: ${clientUsername}
+            \n🆔 ClientID: ${chatId}
+            \n💬 Message:\n${msg.text || '[Sent a photo/file]'}
+            \n\n↩️ _Reply to this message to answer directly._`,
+            { parse_mode: 'Markdown' }
+        );
+        
+        if (!msg.text) {
+            bot.forwardMessage(ADMIN_ID, chatId, msg.message_id);
+        }
+    }
+});
+
 // In-memory order tracker (easy starter setup)
 const orders = {
   "BESE-101": {
@@ -311,7 +335,7 @@ const orders = {
 };
 
 // Client command to check order/project status: /track BESE-101
-bot.onText(/\/track(?:\s+(.+))?/i, (msg, match) => {
+bot.onText(/^\/track(?:\s+(\S+))?/i, (msg, match) => {
   const chatId = msg.chat.id;
   const code = match && match[1] ? match[1].trim().toUpperCase() : "";
 
@@ -343,7 +367,7 @@ bot.onText(/\/track(?:\s+(.+))?/i, (msg, match) => {
 });
 
 // Admin command to update order status: /setstatus BESE-101 Completed | Ready for delivery
-bot.onText(/\/setstatus\s+(\S+)\s+([^|]+)(?:\|\s*(.+))?/i, (msg, match) => {
+bot.onText(/^\/setstatus\s+(\S+)\s+([^|]+)(?:\|\s*(.+))?/i, (msg, match) => {
   if (String(msg.from.id) !== String(ADMIN_ID)) {
     return bot.sendMessage(msg.chat.id, "This command is restricted to the admin.");
   }
@@ -371,26 +395,4 @@ bot.onText(/\/setstatus\s+(\S+)\s+([^|]+)(?:\|\s*(.+))?/i, (msg, match) => {
   );
 });
 
-    // When a CLIENT sends a message
-    else {
-        bot.sendMessage(chatId, '✅ Your message has been sent to Besufikad! He will reply to you shortly.');
-
-        const clientName = msg.from.first_name || 'Unknown';
-        const clientUsername = msg.from.username ? `@${msg.from.username}` : 'No Username';
-        
-        bot.sendMessage(
-            ADMIN_ID,
-            `📩 *New Client Message!*\n\n👤 Name: ${clientName}
-            \n🔗 Account: ${clientUsername}
-            \n🆔 ClientID: ${chatId}
-            \n💬 Message:\n${msg.text || '[Sent a photo/file]'}
-            \n\n↩️ _Reply to this message to answer directly._`,
-            { parse_mode: 'Markdown' }
-        );
-        
-        if (!msg.text) {
-            bot.forwardMessage(ADMIN_ID, chatId, msg.message_id);
-        }
-    }
-});
 
