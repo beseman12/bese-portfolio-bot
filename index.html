@@ -150,17 +150,38 @@
     const qtyEl = document.getElementById('web-qty');
     const totalEl = document.getElementById('web-quote-total');
     const orderBtn = document.getElementById('web-quote-order-btn');
+    const messageEl = document.getElementById('client-message');
 
-    function calcWebQuote() {
+    function getQuoteSummary() {
       const basePrice = Number(serviceEl.options[serviceEl.selectedIndex].dataset.price || 0);
       const qty = Math.max(1, Number(qtyEl.value || 1));
       const total = basePrice * qty;
       const formatted = `${total.toLocaleString()} ETB`;
-      totalEl.textContent = formatted;
+      return {
+        formatted,
+        summary: `Quote Request: ${serviceEl.value} x${qty} — Estimated Total: ${formatted}`
+      };
+    }
 
+    function calcWebQuote() {
+      const { formatted, summary } = getQuoteSummary();
+      totalEl.textContent = formatted;
       if (orderBtn) {
-        orderBtn.dataset.quoteSummary = `${serviceEl.value} x${qty} (${formatted})`;
+        orderBtn.dataset.quoteSummary = summary;
       }
+    }
+
+    if (orderBtn) {
+      orderBtn.addEventListener('click', () => {
+        const { summary } = getQuoteSummary();
+        if (messageEl) {
+          const current = messageEl.value.trim();
+          if (!current.includes(summary)) {
+            messageEl.value = current ? `${summary}\n\n${current}` : summary;
+          }
+          messageEl.focus();
+        }
+      });
     }
 
     serviceEl.addEventListener('change', calcWebQuote);
