@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>bese creative design — Mini App</title>
+  <title>bese creative — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -11,177 +11,326 @@
       --card: #181b22;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --accent: #3b82f6;
-      --border: #262b36;
+      --accent: #6366f1;
+      --border: #272b35;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .brand { font-weight: 700; font-size: 1.05rem; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    header {
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .tab-btn {
-      padding: 10px 8px; border: 1px solid var(--border); background: var(--card);
-      color: var(--text); border-radius: 10px; font-size: 0.85rem; cursor: pointer;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); font-weight: 600; }
-    .panel { display: none; }
-    .panel.active { display: block; }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 6px; }
-    select, input, textarea, button.primary {
-      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
-      background: #111318; color: var(--text); font-size: 0.92rem;
+
+    .card img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
     }
-    button.primary {
-      background: var(--accent); border: none; font-weight: 600; margin-top: 14px; cursor: pointer;
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
     }
-    .quote-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: #121826; border: 1px solid #1e3a8a; }
-    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; background: #1e293b; }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-top: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .quote-box {
+      background: #131722;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quote-box strong {
+      font-size: 1.05rem;
+      color: #a5b4fc;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">bese creative design</div>
-    <span id="userBadge" class="status-badge">Guest</span>
+    <h1>bese creative</h1>
+    <p>Portfolio, Quote & Order Mini App</p>
   </header>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
-    <button class="tab-btn" data-tab="order">Quote & Order</button>
+    <button class="tab-btn" data-tab="order">Order</button>
     <button class="tab-btn" data-tab="track">Track</button>
   </div>
 
-  <!-- 1. Portfolio Tab -->
+  <!-- 1. PORTFOLIO TAB -->
   <section id="portfolio" class="panel active">
-    <div id="projectsList" class="card">Loading projects...</div>
-  </section>
-
-  <!-- 2. Quote & Order Tab -->
-  <section id="order" class="panel">
-    <div class="card">
-      <label for="serviceType">Service</label>
-      <select id="serviceType">
-        <option value="logo" data-price="1500">Logo Design</option>
-        <option value="ads" data-price="1000">Social Media Ads</option>
-        <option value="motion" data-price="2500">Motion Graphics</option>
-        <option value="web" data-price="4500">Web Interface</option>
-      </select>
-
-      <label for="clientName">Your Name</label>
-      <input id="clientName" type="text" placeholder="Enter your name" />
-
-      <label for="notes">Project Brief</label>
-      <textarea id="notes" rows="3" placeholder="Describe what you need..."></textarea>
-
-      <div class="quote-box">
-        Estimated Quote: <strong id="quoteAmount">1,500 ETB</strong>
-      </div>
-
-      <button class="primary" id="sendOrderBtn">Send Order to Bot</button>
+    <div id="projects-list">
+      <div class="empty">Loading projects...</div>
     </div>
   </section>
 
-  <!-- 3. Track Tab -->
+  <!-- 2. QUOTE & ORDER TAB -->
+  <section id="order" class="panel">
+    <form id="order-form" class="card">
+      <label for="client-name">Your Name</label>
+      <input id="client-name" type="text" placeholder="e.g. Abel" required />
+
+      <label for="service-type">Service</label>
+      <select id="service-type">
+        <option value="Logo Design" data-price="1500">Logo Design (1,500 ETB)</option>
+        <option value="Social Media Pack" data-price="2500">Social Media Pack (2,500 ETB)</option>
+        <option value="Web Development" data-price="6000">Web Development (6,000 ETB)</option>
+        <option value="Telegram Bot" data-price="4500">Telegram Bot (4,500 ETB)</option>
+      </select>
+
+      <label for="quantity">Quantity / Pages / Posts</label>
+      <input id="quantity" type="number" min="1" value="1" required />
+
+      <label for="notes">Project Details</label>
+      <textarea id="notes" placeholder="Colors, style, deadline, or notes..."></textarea>
+
+      <div class="quote-box">
+        <span>Estimated Quote:</span>
+        <strong id="quote-total">1,500 ETB</strong>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Order via Bot</button>
+    </form>
+  </section>
+
+  <!-- 3. TRACK TAB -->
   <section id="track" class="panel">
     <div class="card">
-      <label for="trackId">Order / Project ID</label>
-      <input id="trackId" type="text" placeholder="e.g. ORD-101" />
-      <button class="primary" id="trackBtn">Check Status</button>
-      <div id="trackResult" style="margin-top: 12px; color: var(--muted);">Enter an ID to view status.</div>
+      <label for="track-id">Order / Project Reference</label>
+      <input id="track-id" type="text" placeholder="e.g. BESE-101" />
+      <button id="track-btn" type="button" class="submit-btn">Check Status</button>
+      <div id="track-result" class="empty" style="padding-bottom: 4px;">
+        Enter a reference code to check progress.
+      </div>
     </div>
   </section>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        document.getElementById('userBadge').textContent = '@' + (user.username || user.first_name);
-        document.getElementById('clientName').value = user.first_name || '';
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+        const nameInput = document.getElementById('client-name');
+        if (nameInput && !nameInput.value) {
+          nameInput.value = tg.initDataUnsafe.user.first_name;
+        }
       }
     }
 
     // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
       });
     });
 
-    // Live quote calculator
-    const serviceEl = document.getElementById('serviceType');
-    const quoteEl = document.getElementById('quoteAmount');
-    function updateQuote() {
-      const price = Number(serviceEl.selectedOptions[0].dataset.price || 0);
-      quoteEl.textContent = price.toLocaleString() + ' ETB';
+    // Load projects from /api/projects
+    async function loadProjects() {
+      const container = document.getElementById('projects-list');
+      try {
+        const res = await fetch('/api/projects');
+        const projects = await res.json();
+
+        if (!Array.isArray(projects) || projects.length === 0) {
+          container.innerHTML = '<div class="empty">No projects found yet.</div>';
+          return;
+        }
+
+        container.innerHTML = projects
+          .map(
+            (p) => `
+          <div class="card">
+            ${p.image ? `<img src="${p.image}" alt="${p.title || p.caption || 'Project'}" />` : ''}
+            <h3>${p.title || 'Project'}</h3>
+            <p>${p.caption || p.description || ''}</p>
+            ${p.date ? `<small>${p.date}</small>` : ''}
+          </div>
+        `
+          )
+          .join('');
+      } catch (err) {
+        container.innerHTML = '<div class="empty">Could not load projects.</div>';
+      }
     }
-    serviceEl.addEventListener('change', updateQuote);
+
+    // Live quote calculator
+    const serviceSelect = document.getElementById('service-type');
+    const qtyInput = document.getElementById('quantity');
+    const quoteTotalEl = document.getElementById('quote-total');
+
+    function updateQuote() {
+      const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+      const basePrice = Number(selectedOption.dataset.price || 0);
+      const qty = Math.max(1, Number(qtyInput.value || 1));
+      const total = basePrice * qty;
+      quoteTotalEl.textContent = `${total.toLocaleString()} ETB`;
+      return `${total.toLocaleString()} ETB`;
+    }
+
+    serviceSelect.addEventListener('change', updateQuote);
+    qtyInput.addEventListener('input', updateQuote);
     updateQuote();
 
-    // Fetch existing projects from /api/projects
-    fetch('/api/projects')
-      .then(r => r.json())
-      .then(items => {
-        const box = document.getElementById('projectsList');
-        if (!Array.isArray(items) || items.length === 0) {
-          box.innerHTML = 'No projects uploaded yet.';
-          return;
-        }
-        box.innerHTML = items.map(p => `
-          <div style="padding: 10px 0; border-bottom: 1px solid #262b36;">
-            <strong>${p.title || 'Untitled Project'}</strong>
-            <div style="color:#9ca3af; font-size:0.85rem; margin-top:4px;">${p.description || ''}</div>
-          </div>
-        `).join('');
-      })
-      .catch(() => {
-        document.getElementById('projectsList').textContent = 'Could not load projects.';
-      });
+    // Send order to Telegram Bot
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
 
-    // Send order back to Telegram bot
-    document.getElementById('sendOrderBtn').addEventListener('click', () => {
       const payload = {
-        type: 'new_order',
-        service: serviceEl.selectedOptions[0].text,
-        quote: quoteEl.textContent,
-        clientName: document.getElementById('clientName').value.trim(),
+        name: document.getElementById('client-name').value.trim(),
+        service: serviceSelect.value,
+        quantity: Number(qtyInput.value || 1),
+        quote: updateQuote(),
         notes: document.getElementById('notes').value.trim()
       };
-      if (tg) {
+
+      if (tg && typeof tg.sendData === 'function') {
         tg.sendData(JSON.stringify(payload));
       } else {
-        alert('Opened outside Telegram: ' + JSON.stringify(payload));
+        alert('Order preview:\n' + JSON.stringify(payload, null, 2));
       }
     });
 
-    // Track project status
-    document.getElementById('trackBtn').addEventListener('click', async () => {
-      const id = document.getElementById('trackId').value.trim();
-      const resBox = document.getElementById('trackResult');
-      if (!id) {
-        resBox.textContent = 'Please enter a Project ID.';
+    // Simple order tracking preview
+    document.getElementById('track-btn').addEventListener('click', () => {
+      const code = document.getElementById('track-id').value.trim();
+      const resultEl = document.getElementById('track-result');
+      if (!code) {
+        resultEl.textContent = 'Please enter a reference code first.';
         return;
       }
-      try {
-        const resp = await fetch('/api/track/' + encodeURIComponent(id));
-        if (!resp.ok) {
-          resBox.textContent = 'Project not found yet. Check back or message the bot.';
-          return;
-        }
-        const data = await resp.json();
-        resBox.innerHTML = `<strong>Status:</strong> ${data.status}<br/><strong>Notes:</strong> ${data.notes || '-'}`;
-      } catch {
-        resBox.textContent = 'Tracking endpoint is not connected yet.';
-      }
+      resultEl.textContent = `Reference "${code}": Contact the admin in chat for live status updates.`;
     });
+
+    loadProjects();
   </script>
 </body>
 </html>
