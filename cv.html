@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Besufikad Girma — CV</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --card: #17171b;
+      --text: #f5f5f7;
+      --muted: #a6a6b0;
+      --accent: #ff5a00;
+      --border: #282830;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 16px;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-back {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-back:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-print:hover {
+      opacity: 0.92;
+    }
+
+    .cv-sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--accent);
+      flex-wrap: wrap;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2.5px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .role {
+      font-size: 1.02rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .contact-list a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .summary-text {
+      color: #e4e4e8;
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      color: #dcdce2;
+      font-size: 0.93rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .exp-item {
+      margin-bottom: 14px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      background: rgba(255, 90, 0, 0.14);
+      border: 1px solid rgba(255, 90, 0, 0.4);
+      color: #ff9b66;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      .cv-sheet {
+        padding: 24px 18px;
+      }
+
+      .contact-list {
+        text-align: left;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+        padding: 0;
+        font-size: 11pt;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .cv-sheet {
+        max-width: 100%;
+        background: #ffffff;
+        color: #111111;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .avatar {
+        border-color: #c94500;
+      }
+
+      .role,
+      .section-title {
+        color: #c94500;
+      }
+
+      .summary-text,
+      ul.clean-list,
+      .box h3,
+      .exp-title {
+        color: #111111;
+      }
+
+      .contact-list,
+      .exp-meta {
+        color: #444444;
+      }
+
+      .box {
+        background: #fafafa;
+        border: 1px solid #dddddd;
+      }
+
+      .badge {
+        background: #fff3ec;
+        border-color: #c94500;
+        color: #9e3500;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn btn-back">← Back to Portfolio</a>
+    <button type="button" class="btn btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="cv-sheet">
+    <header class="header">
+      <div class="identity">
+        <img src="man.jpg" alt="Besufikad Girma" class="avatar" />
+        <div>
+          <h1 class="name">Besufikad Girma</h1>
+          <div class="role">Graphic Designer, Front-End Web Developer &amp; Telegram Bot Builder</div>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><strong>Location:</strong> Bishoftu, Ethiopia</li>
+        <li><strong>Email:</strong> <a href="mailto:besecreative8@gmail.com">besecreative8@gmail.com</a></li>
+        <li><strong>Phone:</strong> <a href="tel:+251929874170">+251 929 874 170</a></li>
+        <li><strong>Telegram:</strong> <a href="https://t.me/bese_design" target="_blank" rel="noopener">@bese_design</a></li>
+      </ul>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">
+        Creative graphic designer, front-end web developer, and Telegram bot builder operating under <strong>bese creative design agency</strong>. Experienced in crafting brand identities, logos, promotional posters, and social media visuals alongside responsive web interfaces and automated Telegram workflows. Detail-oriented, adaptable, and focused on turning ideas into clean, practical digital solutions.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Experience &amp; Projects</h2>
+      <div class="box">
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Founder &amp; Creative Developer — bese creative design agency</span>
+            <span class="exp-meta">Bishoftu, Ethiopia</span>
+          </div>
+          <ul class="clean-list">
+            <li>Designed logos, brand visuals, promotional posters, and social media creatives for businesses and creators.</li>
+            <li>Built responsive portfolio web interfaces featuring an interactive ETB quote calculator and automated inquiry handoff.</li>
+            <li>Developed and deployed Telegram bot workflows for project showcases, client communication, and management.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Graphic &amp; Brand Design</h3>
+          <ul class="clean-list">
+            <li>Logo Design &amp; Visual Identity</li>
+            <li>Social Media Creatives &amp; Promotional Posters</li>
+            <li>Motion Graphics &amp; Visual Polish</li>
+            <li>Adobe Photoshop &amp; Adobe Illustrator</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Web &amp; Bot Development</h3>
+          <ul class="clean-list">
+            <li>HTML5, CSS3 &amp; JavaScript</li>
+            <li>Node.js &amp; Python</li>
+            <li>Telegram Bot Integration &amp; Automation</li>
+            <li>GitHub &amp; Railway Cloud Deployment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education &amp; Languages</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Education</h3>
+          <ul class="clean-list">
+            <li><strong>Grade 12 Student</strong> — Bishoftu, Ethiopia</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Languages</h3>
+          <div class="badges">
+            <span class="badge">Amharic (Native)</span>
+            <span class="badge">English</span>
+            <span class="badge">Afaan Oromoo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
