@@ -321,3 +321,75 @@ bot.on('message', async (msg) => {
         }
     }
 });
+
+// In-memory order tracker (easy starter setup)
+const orders = {
+  "BESE-101": {
+    client: "Sample Client",
+    service: "Logo Design",
+    status: "In Progress",
+    note: "Initial concepts are being drafted."
+  }
+};
+
+// Client command to check order/project status: /track BESE-101
+bot.onText(/\/track(?:\s+(.+))?/i, (msg, match) => {
+  const chatId = msg.chat.id;
+  const code = match && match[1] ? match[1].trim().toUpperCase() : "";
+
+  if (!code) {
+    return bot.sendMessage(
+      chatId,
+      "Please enter an Order ID.\nExample: `/track BESE-101`",
+      { parse_mode: "Markdown" }
+    );
+  }
+
+  const order = orders[code];
+  if (!order) {
+    return bot.sendMessage(
+      chatId,
+      `❌ Order *${code}* was not found. Please check the code or contact @bese_design.`,
+      { parse_mode: "Markdown" }
+    );
+  }
+
+  const reply = [
+    `📦 *Order Status: ${code}*`,
+    `• *Service:* ${order.service}`,
+    `• *Status:* *${order.status}*`,
+    `• *Update:* ${order.note}`
+  ].join("\n");
+
+  bot.sendMessage(chatId, reply, { parse_mode: "Markdown" });
+});
+
+// Admin command to update order status: /setstatus BESE-101 Completed | Ready for delivery
+bot.onText(/\/setstatus\s+(\S+)\s+([^|]+)(?:\|\s*(.+))?/i, (msg, match) => {
+  if (String(msg.from.id) !== String(ADMIN_ID)) {
+    return bot.sendMessage(msg.chat.id, "This command is restricted to the admin.");
+  }
+
+  const code = match[1].trim().toUpperCase();
+  const status = match[2].trim();
+  const note = match[3] ? match[3].trim() : "Status updated.";
+
+  if (!orders[code]) {
+    orders[code] = {
+      client: "Client",
+      service: "Design / Web Project",
+      status,
+      note
+    };
+  } else {
+    orders[code].status = status;
+    orders[code].note = note;
+  }
+
+  bot.sendMessage(
+    msg.chat.id,
+    `✅ *${code}* updated to *${status}*.\nNote: ${note}`,
+    { parse_mode: "Markdown" }
+  );
+});
+
