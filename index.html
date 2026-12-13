@@ -143,52 +143,6 @@
     Request This Quote
   </a>
 </section>
-    
-<script>
-  (function () {
-    const serviceEl = document.getElementById('web-service');
-    const qtyEl = document.getElementById('web-qty');
-    const totalEl = document.getElementById('web-quote-total');
-    const orderBtn = document.getElementById('web-quote-order-btn');
-    const messageEl = document.getElementById('client-message');
-
-    function getQuoteSummary() {
-      const basePrice = Number(serviceEl.options[serviceEl.selectedIndex].dataset.price || 0);
-      const qty = Math.max(1, Number(qtyEl.value || 1));
-      const total = basePrice * qty;
-      const formatted = `${total.toLocaleString()} ETB`;
-      return {
-        formatted,
-        summary: `Quote Request: ${serviceEl.value} x${qty} — Estimated Total: ${formatted}`
-      };
-    }
-
-    function calcWebQuote() {
-      const { formatted, summary } = getQuoteSummary();
-      totalEl.textContent = formatted;
-      if (orderBtn) {
-        orderBtn.dataset.quoteSummary = summary;
-      }
-    }
-
-    if (orderBtn) {
-      orderBtn.addEventListener('click', () => {
-        const { summary } = getQuoteSummary();
-        if (messageEl) {
-          const current = messageEl.value.trim();
-          if (!current.includes(summary)) {
-            messageEl.value = current ? `${summary}\n\n${current}` : summary;
-          }
-          messageEl.focus();
-        }
-      });
-    }
-
-    serviceEl.addEventListener('change', calcWebQuote);
-    qtyEl.addEventListener('input', calcWebQuote);
-    calcWebQuote();
-  })();
-</script>
 
     <!-- Portfolio Section (Connected to Telegram Bot) -->
     <section id="portfolio" class="section">
@@ -355,5 +309,55 @@
     </div>
 
     <script src="script.js"></script>
+
+    <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const serviceEl = document.getElementById('web-service');
+    const qtyEl = document.getElementById('web-qty');
+    const totalEl = document.getElementById('web-quote-total');
+    const orderBtn = document.getElementById('web-quote-order-btn');
+
+    if (!serviceEl || !qtyEl || !totalEl) return;
+
+    function getQuoteData() {
+      const basePrice = Number(serviceEl.options[serviceEl.selectedIndex].dataset.price || 0);
+      const qty = Math.max(1, Number(qtyEl.value || 1));
+      const total = basePrice * qty;
+      const formatted = `${total.toLocaleString()} ETB`;
+      return {
+        formatted,
+        summary: `Quote Request: ${serviceEl.value} x${qty} — Estimated Total: ${formatted}`
+      };
+    }
+
+    function calcWebQuote() {
+      const { formatted, summary } = getQuoteData();
+      totalEl.textContent = formatted;
+      if (orderBtn) {
+        orderBtn.dataset.quoteSummary = summary;
+      }
+    }
+
+    if (orderBtn) {
+      orderBtn.addEventListener('click', function () {
+        const { summary } = getQuoteData();
+        const messageEl = document.getElementById('client-message');
+        if (messageEl) {
+          const current = messageEl.value.trim();
+          if (!current.includes(summary)) {
+            messageEl.value = current ? `${summary}\n\n${current}` : summary;
+          }
+          messageEl.dispatchEvent(new Event('input', { bubbles: true }));
+          setTimeout(() => messageEl.focus(), 150);
+        }
+      });
+    }
+
+    serviceEl.addEventListener('change', calcWebQuote);
+    qtyEl.addEventListener('input', calcWebQuote);
+    calcWebQuote();
+  });
+</script>
+
 </body>
 </html>
