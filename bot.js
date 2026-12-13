@@ -40,6 +40,11 @@ app.use(express.static(__dirname));
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));  
 });
+
+app.get('/mini-app', (req, res) => {
+  res.sendFile(path.join(__dirname, 'mini-app.html'));
+});
+
 // API Endpoint 1: Website fetches all uploaded projects from here
 app.get('/api/projects', (req, res) => {
     try {
