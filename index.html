@@ -113,6 +113,62 @@
         </div>
     </section>
 
+    <section id="quote-calculator" style="max-width: 680px; margin: 40px auto; padding: 24px; background: #141414; border: 1px solid #262626; border-radius: 14px; color: #ffffff; font-family: inherit;">
+  <h2 style="font-size: 1.5rem; margin-bottom: 6px; color: #ffffff;">Instant Quote Calculator</h2>
+  <p style="color: #a3a3a3; font-size: 0.92rem; margin-bottom: 20px;">
+    Select your service and quantity to estimate your project cost in ETB.
+  </p>
+
+  <div style="margin-bottom: 14px;">
+    <label for="web-service" style="display: block; font-size: 0.88rem; color: #d4d4d4; margin-bottom: 6px;">Service</label>
+    <select id="web-service" style="width: 100%; padding: 11px 12px; background: #0c0c0c; color: #ffffff; border: 1px solid #333333; border-radius: 8px; font-size: 0.95rem;">
+      <option value="Logo Design" data-price="1500">Logo Design — 1,500 ETB</option>
+      <option value="Social Media Pack" data-price="2500">Social Media Pack — 2,500 ETB</option>
+      <option value="Web Development" data-price="6000">Web Development — 6,000 ETB</option>
+      <option value="Telegram Bot" data-price="4500">Telegram Bot — 4,500 ETB</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 14px;">
+    <label for="web-qty" style="display: block; font-size: 0.88rem; color: #d4d4d4; margin-bottom: 6px;">Quantity / Pages / Posts</label>
+    <input id="web-qty" type="number" min="1" value="1" style="width: 100%; padding: 11px 12px; background: #0c0c0c; color: #ffffff; border: 1px solid #333333; border-radius: 8px; font-size: 0.95rem;" />
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; background: #1d140e; border: 1px solid #ff5a00; padding: 14px 16px; border-radius: 10px; margin-top: 16px;">
+    <span style="font-size: 0.95rem; color: #e5e5e5;">Estimated Total:</span>
+    <strong id="web-quote-total" style="font-size: 1.2rem; color: #ff5a00;">1,500 ETB</strong>
+  </div>
+
+  <a id="web-quote-order-btn" href="#contact" style="display: block; text-align: center; margin-top: 16px; padding: 12px; background: #ff5a00; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 8px;">
+    Request This Quote
+  </a>
+</section>
+
+<script>
+  (function () {
+    const serviceEl = document.getElementById('web-service');
+    const qtyEl = document.getElementById('web-qty');
+    const totalEl = document.getElementById('web-quote-total');
+    const orderBtn = document.getElementById('web-quote-order-btn');
+
+    function calcWebQuote() {
+      const basePrice = Number(serviceEl.options[serviceEl.selectedIndex].dataset.price || 0);
+      const qty = Math.max(1, Number(qtyEl.value || 1));
+      const total = basePrice * qty;
+      const formatted = `${total.toLocaleString()} ETB`;
+      totalEl.textContent = formatted;
+
+      if (orderBtn) {
+        orderBtn.dataset.quoteSummary = `${serviceEl.value} x${qty} (${formatted})`;
+      }
+    }
+
+    serviceEl.addEventListener('change', calcWebQuote);
+    qtyEl.addEventListener('input', calcWebQuote);
+    calcWebQuote();
+  })();
+</script>
+
     <!-- Portfolio Section (Connected to Telegram Bot) -->
     <section id="portfolio" class="section">
         <div class="section-title">
